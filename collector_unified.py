@@ -14,6 +14,10 @@ METALS = {
     "PALADIO": "PA=F",
     "NIQUEL": "NIY=F",
     "ETF_LITIO": "LIT",
+    "MINERIO_FERRO": "TIO=F",
+    "ALUMINIO": "ALI=F",
+    "ZINCO": "ZNC=F",
+    "ESTANHO": "TIN=F",
 }
 
 RETRIES = 3
