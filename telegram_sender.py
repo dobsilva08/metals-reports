@@ -1,6 +1,7 @@
 import os
 import re
 import html
+import time
 import requests
 
 _MIGRATED_CHAT_ID = None
@@ -27,15 +28,25 @@ def send(message: str, parse_mode: str = "HTML"):
         raise ValueError(f"Mensagem excede o limite do Telegram ({len(message)} caracteres)")
 
     def request_send(body):
-        try:
-            response = requests.post(url, json=body, timeout=30)
-        except requests.RequestException as exc:
-            raise RuntimeError(f"Erro de conexão com Telegram: {exc}") from exc
-        try:
-            result = response.json()
-        except ValueError:
-            result = {"ok": False, "description": response.text[:1000]}
-        return response, result
+        last_error = None
+        for attempt in range(1, 4):
+            try:
+                response = requests.post(url, json=body, timeout=30)
+                try:
+                    result = response.json()
+                except ValueError:
+                    result = {"ok": False, "description": response.text[:1000]}
+                if response.status_code >= 500 and attempt < 3:
+                    print(f"[Telegram] HTTP {response.status_code}; retry {attempt}/3")
+                    time.sleep(2 * attempt)
+                    continue
+                return response, result
+            except requests.RequestException as exc:
+                last_error = exc
+                print(f"[Telegram] Falha de conexão; tentativa {attempt}/3: {exc}")
+                if attempt < 3:
+                    time.sleep(2 * attempt)
+        raise RuntimeError(f"Erro de conexão com Telegram após 3 tentativas: {last_error}") from last_error
 
     def payload(target, text, mode):
         p = {"chat_id": target, "text": text, "disable_web_page_preview": True}
