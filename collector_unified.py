@@ -18,6 +18,9 @@ METALS = {
     "ALUMINIO": "ALI=F",
     "ZINCO": "ZNC=F",
     "ESTANHO": "TIN=F",
+    "CHUMBO": "LEAD=F",
+    "URANIO_PROXY": "URA",
+    "TERRAS_RARAS_PROXY": "REMX",
 }
 
 RETRIES = 3
