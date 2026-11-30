@@ -64,8 +64,7 @@ def build_report(name, data, snapshot):
         "━━━━━━━━━━━━━━",
         "⚠️ <i>Relatório automatizado; não constitui recomendação financeira.</i>",
     ]
-    return "
-".join(lines)
+    return "\\n".join(lines)
 
 
 def generate_all_reports(snapshot):
@@ -81,6 +80,4 @@ if __name__ == "__main__":
         snapshot = json.load(f)
     for report in generate_all_reports(snapshot):
         print(report)
-        print("
-" + "=" * 80 + "
-")
+        print("\\n" + "=" * 80 + "\\n")
