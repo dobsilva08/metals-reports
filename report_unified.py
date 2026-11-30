@@ -38,7 +38,7 @@ def build_report(name, data, snapshot):
     score = calculate_score(data.get("change_24h"), data.get("change_7d"))
     classification, strategy = classify_score(score)
     bias = macro_bias(score)
-    labels = {"ETF_LITIO": "ETF relacionado ao setor de lítio", "MINERIO_FERRO": "MINÉRIO DE FERRO", "ALUMINIO": "ALUMÍNIO", "ZINCO": "ZINCO", "ESTANHO": "ESTANHO"}\n    label = labels.get(name, name)\n
+    labels = {"ETF_LITIO": "ETF relacionado ao setor de lítio", "MINERIO_FERRO": "MINÉRIO DE FERRO", "ALUMINIO": "ALUMÍNIO", "ZINCO": "ZINCO", "ESTANHO": "ESTANHO", "CHUMBO": "CHUMBO", "URANIO_PROXY": "ETF proxy de urânio (URA)", "TERRAS_RARAS_PROXY": "ETF proxy de terras raras (REMX)"}\n    label = labels.get(name, name)\n
     lines = [
         f"🟡 <b>RELATÓRIO METAIS — {label}</b>",
         f"📅 {snapshot['date']} — Diário", "",
