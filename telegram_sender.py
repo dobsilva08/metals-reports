@@ -14,6 +14,8 @@ def _plain_text(message: str) -> str:
 
 def send(message: str, parse_mode: str = "HTML"):
     global _MIGRATED_CHAT_ID
+    # Normalize escaped newline sequences across every generated report before Telegram delivery.
+    message = message.replace("\\\\n", "\\n")
     token = os.getenv("TELEGRAM_BOT_TOKEN")
     original_chat_id = os.getenv("TELEGRAM_CHAT_ID_METALS")
     chat_id = _MIGRATED_CHAT_ID or original_chat_id
