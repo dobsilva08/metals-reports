@@ -86,6 +86,22 @@ jobs:
           TELEGRAM_CHAT_ID_METALS: ${{ secrets.TELEGRAM_CHAT_ID_METALS }}
         run: python -u run_all.py
 
+      - name: Create delivery receipt
+        if: success() && !inputs.diagnostic_only
+        run: |
+          mkdir -p delivery
+          python - <<'PY'
+          import json, os, datetime
+          now=datetime.datetime.now(datetime.timezone.utc)
+          json.dump({"report":"metals","status":"DELIVERED","timestamp_utc":now.isoformat(),"date_brt":now.astimezone(datetime.timezone(datetime.timedelta(hours=-3))).date().isoformat(),"run_id":os.getenv("GITHUB_RUN_ID"),"repository":os.getenv("GITHUB_REPOSITORY")},open("delivery/receipt.json","w"),indent=2)
+          PY
+      - name: Upload delivery receipt
+        if: success() && !inputs.diagnostic_only
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivery-receipt-metals
+          path: delivery/receipt.json
+          retention-days: 30
       - name: Diagnóstico concluído
         if: ${{ inputs.diagnostic_only }}
         run: echo "Diagnóstico executado. Pipeline de coleta e envio foi ignorado."
