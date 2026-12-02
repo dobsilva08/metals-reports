@@ -1,6 +1,7 @@
 # Coleta unificada de metais via Yahoo Finance, com retries e validação.
 import json
 import math
+import os
 import time
 from datetime import datetime, timezone
 
@@ -79,17 +80,26 @@ def fetch_metal_data(symbol, ticker):
     raise RuntimeError(f"Falha final em {symbol} ({ticker}): {last_error}")
 
 
-def collect_all():
+def collect_all(selected_assets=None):
     now = datetime.now(timezone.utc)
     snapshot = {
         "date": now.strftime("%d/%m/%Y"),
         "time": now.strftime("%H:%M UTC"),
         "metals": {},
         "collection_errors": {},
+        "expected_assets": list(METALS.keys()),
+        "collection_scope": list(selected_assets) if selected_assets else list(METALS.keys()),
     }
 
-    print("[COLETA] Iniciando coleta de metais...")
+    selected = set(selected_assets or METALS.keys())
+    unknown = selected - set(METALS.keys())
+    if unknown:
+        raise ValueError(f"Ativos desconhecidos para recuperação: {sorted(unknown)}")
+
+    print(f"[COLETA] Iniciando coleta de metais ({len(selected)}/{len(METALS)})...")
     for name, ticker in METALS.items():
+        if name not in selected:
+            continue
         try:
             data = fetch_metal_data(name, ticker)
             snapshot["metals"][name] = data
@@ -101,8 +111,9 @@ def collect_all():
     print(f"[COLETA] Sucesso: {len(snapshot['metals'])}/{len(METALS)}")
     print(f"[COLETA] Falhas: {len(snapshot['collection_errors'])}")
 
-    # Permite relatório parcial, mas evita que uma coleta quase totalmente vazia passe.
-    if len(snapshot["metals"]) < 2:
+    # Uma recuperação seletiva pode consultar apenas um ativo; uma execução inicial
+    # continua exigindo ao menos dois ativos válidos para evitar relatório vazio.
+    if len(snapshot["metals"]) < 1:
         raise RuntimeError(
             f"Coleta insuficiente: somente {len(snapshot['metals'])} ativo(s) válido(s). "
             f"Falhas: {snapshot['collection_errors']}"
