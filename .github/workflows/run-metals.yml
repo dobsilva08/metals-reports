@@ -9,6 +9,16 @@ run-name: Metals Reporter / ${{ github.event_name }} / ${{ github.run_number }}
         required: false
         type: boolean
         default: false
+      only_assets:
+        description: "Lista opcional de ativos a recuperar, separados por vírgula"
+        required: false
+        type: string
+        default: ""
+      already_delivered:
+        description: "Ativos já entregues nesta data, separados por vírgula"
+        required: false
+        type: string
+        default: ""
   schedule:
     - cron: "12 9 * * *" # 06:12 BRT — staggered after On-Chain
 
@@ -84,19 +94,43 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID_METALS: ${{ secrets.TELEGRAM_CHAT_ID_METALS }}
+          METALS_ONLY_ASSETS: ${{ inputs.only_assets }}
+          METALS_ALREADY_DELIVERED: ${{ inputs.already_delivered }}
         run: python -u run_all.py
 
       - name: Create delivery receipt
-        if: success() && !inputs.diagnostic_only
+        if: ${{ always() && !inputs.diagnostic_only }}
         run: |
           mkdir -p delivery
           python - <<'PY'
-          import json, os, datetime
-          now=datetime.datetime.now(datetime.timezone.utc)
-          json.dump({"report":"metals","status":"DELIVERED","timestamp_utc":now.isoformat(),"date_brt":now.astimezone(datetime.timezone(datetime.timedelta(hours=-3))).date().isoformat(),"run_id":os.getenv("GITHUB_RUN_ID"),"repository":os.getenv("GITHUB_REPOSITORY")},open("delivery/receipt.json","w"),indent=2)
+          import json, os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          source = "delivery/result.json"
+          if os.path.exists(source):
+              with open(source, encoding="utf-8") as f:
+                  receipt = json.load(f)
+          else:
+              now = datetime.now(timezone.utc)
+              receipt = {
+                  "report": "metals",
+                  "status": "FAILED",
+                  "timestamp_utc": now.isoformat(),
+                  "date_brt": now.astimezone(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
+                  "expected_assets": [],
+                  "delivered_assets": [],
+                  "missing_assets": [],
+                  "collection_errors": {"pipeline": "Pipeline não produziu evidência de entrega."},
+                  "send_errors": []
+              }
+          receipt["run_id"] = os.getenv("GITHUB_RUN_ID")
+          receipt["repository"] = os.getenv("GITHUB_REPOSITORY")
+          with open("delivery/receipt.json", "w", encoding="utf-8") as f:
+              json.dump(receipt, f, ensure_ascii=False, indent=2)
+          print("Delivery receipt status:", receipt["status"])
           PY
       - name: Upload delivery receipt
-        if: success() && !inputs.diagnostic_only
+        if: ${{ always() && !inputs.diagnostic_only }}
         uses: actions/upload-artifact@v4
         with:
           name: delivery-receipt-metals
