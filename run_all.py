@@ -14,7 +14,7 @@ def _csv_env(name):
     return [item.strip() for item in os.getenv(name, "").split(",") if item.strip()]
 
 
-def write_delivery_result(delivered, collection_errors, send_errors):
+def write_delivery_result(delivered, collection_errors, send_errors, message_ids=None):
     expected = list(METALS.keys())
     delivered = sorted(set(delivered).intersection(expected))
     missing = [name for name in expected if name not in delivered]
@@ -35,6 +35,7 @@ def write_delivery_result(delivered, collection_errors, send_errors):
         "repository": os.getenv("GITHUB_REPOSITORY"),
         "expected_assets": expected,
         "delivered_assets": delivered,
+        "message_ids": message_ids or {},
         "missing_assets": missing,
         "collection_errors": collection_errors,
         "send_errors": send_errors,
@@ -72,6 +73,7 @@ def main():
     asset_names = list(metals.keys())
     delivered = set(already_delivered)
     send_errors = []
+    message_ids = {}
     print(f"[OK] {len(reports)} relatórios gerados")
 
     for asset_name, report in zip(asset_names, reports):
@@ -81,6 +83,8 @@ def main():
                 raise RuntimeError("Telegram retornou ok=false")
             message_id = (result.get("result") or {}).get("message_id")
             delivered.add(asset_name)
+            if message_id is not None:
+                message_ids[asset_name] = message_id
             print(f"[OK] Enviado: {asset_name}; message_id={message_id}")
         except Exception as exc:
             detail = f"{asset_name}: {exc}"
@@ -91,6 +95,7 @@ def main():
         delivered,
         snapshot.get("collection_errors", {}),
         send_errors,
+        message_ids,
     )
     if send_errors:
         raise RuntimeError("Falhas de envio: " + " | ".join(send_errors))
