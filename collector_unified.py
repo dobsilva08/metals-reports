@@ -111,14 +111,8 @@ def collect_all(selected_assets=None):
     print(f"[COLETA] Sucesso: {len(snapshot['metals'])}/{len(METALS)}")
     print(f"[COLETA] Falhas: {len(snapshot['collection_errors'])}")
 
-    # Uma recuperação seletiva pode consultar apenas um ativo; uma execução inicial
-    # continua exigindo ao menos dois ativos válidos para evitar relatório vazio.
-    if len(snapshot["metals"]) < 1:
-        raise RuntimeError(
-            f"Coleta insuficiente: somente {len(snapshot['metals'])} ativo(s) válido(s). "
-            f"Falhas: {snapshot['collection_errors']}"
-        )
-
+    # Mesmo sem ativos válidos, devolva o snapshot para que o runner possa
+    # produzir um recibo PARTIAL/FAILED preservando entregas anteriores.
     with open("snapshot.json", "w", encoding="utf-8") as f:
         json.dump(snapshot, f, indent=2, ensure_ascii=False)
 
