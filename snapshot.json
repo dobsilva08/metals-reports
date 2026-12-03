@@ -1,60 +1,60 @@
 {
   "date": "03/12/2026",
-  "time": "11:25 UTC",
+  "time": "11:58 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3768.0,
-      "change_24h": 3.72,
-      "change_7d": 3.19,
-      "high": 3770.0,
+      "price": 3765.8,
+      "change_24h": 2.13,
+      "change_7d": 3.13,
+      "high": 3774.0,
       "low": 3662.9,
-      "volume": 89399.0
+      "volume": 98138.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 46.64,
-      "change_24h": 7.59,
-      "change_7d": 8.09,
+      "price": 46.5,
+      "change_24h": 3.98,
+      "change_7d": 7.76,
       "high": 46.79,
       "low": 44.32,
-      "volume": 32414.0
+      "volume": 34429.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.66,
-      "change_24h": 1.25,
-      "change_7d": 0.53,
+      "price": 5.64,
+      "change_24h": -0.18,
+      "change_7d": 0.18,
       "high": 5.73,
-      "low": 5.63,
-      "volume": 12415.0
+      "low": 5.62,
+      "volume": 13225.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1350.2,
-      "change_24h": 4.33,
-      "change_7d": 2.04,
+      "price": 1351.7,
+      "change_24h": 2.97,
+      "change_7d": 2.15,
       "high": 1366.2,
       "low": 1300.9,
-      "volume": 11520.0
+      "volume": 12099.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 967.0,
-      "change_24h": 0.05,
-      "change_7d": 8.02,
+      "price": 971.0,
+      "change_24h": 0.47,
+      "change_7d": 8.47,
       "high": 983.0,
       "low": 932.5,
-      "volume": 4064.0
+      "volume": 4314.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 61025.0,
-      "change_24h": 0.02,
-      "change_7d": 5.29,
+      "price": 60895.0,
+      "change_24h": -0.2,
+      "change_7d": 5.06,
       "high": 61790.0,
       "low": 60590.0,
-      "volume": 10148.0
+      "volume": 10991.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
@@ -76,12 +76,12 @@
     },
     "ALUMINIO": {
       "ticker": "ALI=F",
-      "price": 2824.25,
-      "change_24h": -0.63,
-      "change_7d": -2.53,
+      "price": 2811.0,
+      "change_24h": -1.1,
+      "change_7d": -2.99,
       "high": 2842.25,
-      "low": 2823.0,
-      "volume": 5.0
+      "low": 2808.5,
+      "volume": 12.0
     },
     "ZINCO": {
       "ticker": "ZNC=F",
