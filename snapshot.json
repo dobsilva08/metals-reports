@@ -1,69 +1,69 @@
 {
   "date": "04/12/2026",
-  "time": "18:17 UTC",
+  "time": "18:57 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3783.4,
-      "change_24h": 0.65,
-      "change_7d": 3.62,
+      "price": 3784.2,
+      "change_24h": 0.67,
+      "change_7d": 3.64,
       "high": 3797.2,
       "low": 3653.6,
-      "volume": 169892.0
+      "volume": 174001.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 46.12,
-      "change_24h": -0.11,
-      "change_7d": 6.88,
+      "price": 46.18,
+      "change_24h": 0.02,
+      "change_7d": 7.02,
       "high": 46.55,
       "low": 43.2,
-      "volume": 74574.0
+      "volume": 77009.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.65,
-      "change_24h": -0.7,
-      "change_7d": 0.36,
+      "price": 5.66,
+      "change_24h": -0.53,
+      "change_7d": 0.53,
       "high": 5.7,
       "low": 5.49,
-      "volume": 42692.0
+      "volume": 43291.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1349.4,
-      "change_24h": 0.12,
-      "change_7d": 1.98,
+      "price": 1352.8,
+      "change_24h": 0.37,
+      "change_7d": 2.24,
       "high": 1357.3,
       "low": 1289.7,
-      "volume": 25081.0
+      "volume": 25651.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 966.5,
-      "change_24h": 2.11,
-      "change_7d": 7.96,
+      "price": 968.5,
+      "change_24h": 2.32,
+      "change_7d": 8.19,
       "high": 977.0,
       "low": 919.5,
-      "volume": 8815.0
+      "volume": 8927.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 60070.0,
-      "change_24h": -2.88,
-      "change_7d": 3.64,
+      "price": 60220.0,
+      "change_24h": -2.64,
+      "change_7d": 3.9,
       "high": 62165.0,
       "low": 59770.0,
-      "volume": 26754.0
+      "volume": 27470.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
-      "price": 55.7,
-      "change_24h": -0.13,
-      "change_7d": 7.16,
+      "price": 55.73,
+      "change_24h": -0.07,
+      "change_7d": 7.21,
       "high": 56.18,
       "low": 55.57,
-      "volume": 107993.0
+      "volume": 117053.0
     },
     "MINERIO_FERRO": {
       "ticker": "TIO=F",
@@ -94,21 +94,21 @@
     },
     "URANIO_PROXY": {
       "ticker": "URA",
-      "price": 30.33,
-      "change_24h": -0.36,
-      "change_7d": 13.21,
+      "price": 30.28,
+      "change_24h": -0.53,
+      "change_7d": 13.03,
       "high": 30.89,
       "low": 30.07,
-      "volume": 2139914.0
+      "volume": 2356371.0
     },
     "TERRAS_RARAS_PROXY": {
       "ticker": "REMX",
-      "price": 46.99,
-      "change_24h": -0.57,
-      "change_7d": 11.72,
+      "price": 46.96,
+      "change_24h": -0.63,
+      "change_7d": 11.65,
       "high": 47.67,
       "low": 46.43,
-      "volume": 399346.0
+      "volume": 424294.0
     }
   },
   "collection_errors": {
