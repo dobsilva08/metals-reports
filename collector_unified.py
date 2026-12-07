@@ -2,7 +2,7 @@
 import json
 import math
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 import yfinance as yf
 
@@ -41,7 +41,7 @@ def fetch_metal_data(symbol, ticker):
     last_error = None
     for attempt in range(1, RETRIES + 1):
         try:
-            hist = yf.Ticker(ticker).history(period="10d", auto_adjust=False, timeout=20)
+            hist = yf.Ticker(ticker).history(period="1mo", auto_adjust=False, timeout=20)
             if hist is None or hist.empty or "Close" not in hist.columns:
                 raise ValueError("Yahoo Finance retornou histórico vazio")
             hist = hist.dropna(subset=["Close"])
@@ -50,22 +50,33 @@ def fetch_metal_data(symbol, ticker):
 
             current = hist.iloc[-1]
             current_price = safe_round(current["Close"])
-            first_price = safe_round(hist.iloc[0]["Close"])
-            if current_price is None or first_price in (None, 0):
-                raise ValueError("Preço atual ou base histórica inválida")
+            if current_price is None:
+                raise ValueError("Preço atual inválido")
 
-            open_value = safe_round(current.get("Open"))
+            # Daily change: latest close versus previous available trading close.
+            previous_close = safe_round(hist.iloc[-2]["Close"]) if len(hist) >= 2 else None
             change_24h = (
-                safe_round(((current_price - open_value) / open_value) * 100)
-                if open_value not in (None, 0) else None
+                safe_round(((current_price - previous_close) / previous_close) * 100)
+                if previous_close not in (None, 0) else None
             )
-            change_7d = safe_round(((current_price - first_price) / first_price) * 100)
+
+            # 7-calendar-day change: compare with the latest observation on/before
+            # the target date, not the first row of an arbitrary 10-day window.
+            latest_date = hist.index[-1]
+            target_date = latest_date - timedelta(days=7)
+            eligible = hist.loc[hist.index <= target_date]
+            prior_7d = safe_round(eligible.iloc[-1]["Close"]) if len(eligible) else None
+            change_7d = (
+                safe_round(((current_price - prior_7d) / prior_7d) * 100)
+                if prior_7d not in (None, 0) else None
+            )
 
             return {
                 "ticker": ticker,
                 "price": current_price,
                 "change_24h": change_24h,
                 "change_7d": change_7d,
+                "observed_at": str(latest_date.date()),
                 "high": safe_round(current.get("High")),
                 "low": safe_round(current.get("Low")),
                 "volume": safe_round(current.get("Volume"), 0),
