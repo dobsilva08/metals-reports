@@ -43,7 +43,8 @@ def build_report(name, data, snapshot):
 
     lines = [
         f"🟡 <b>RELATÓRIO METAIS — {label}</b>",
-        f"📅 {snapshot['date']} — Diário", "",
+        f"📅 {snapshot['date']} — Diário",
+        f"🕒 Cotação observada: {data.get('observed_at', 'N/D')}", "",
         "━━━━━━━━━━━━━━", "📈 <b>Price Action</b>", "",
         f"• Preço Atual: <code>{fmt_price(data.get('price'))}</code>",
         f"• Variação 24h: <code>{fmt_pct(data.get('change_24h'))}</code>",
