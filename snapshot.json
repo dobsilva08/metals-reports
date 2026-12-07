@@ -1,114 +1,126 @@
 {
   "date": "07/12/2026",
-  "time": "16:36 UTC",
+  "time": "22:46 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3785.7,
-      "change_24h": -1.04,
-      "change_7d": 7.07,
+      "price": 3805.7,
+      "change_24h": 0.59,
+      "change_7d": 3.82,
+      "observed_at": "2026-12-07",
       "high": 3847.8,
-      "low": 3775.0,
-      "volume": 103694.0
+      "low": 3771.7,
+      "volume": 126240.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 45.06,
-      "change_24h": -3.35,
-      "change_7d": 12.51,
+      "price": 45.45,
+      "change_24h": -0.5,
+      "change_7d": 5.89,
+      "observed_at": "2026-12-07",
       "high": 47.42,
-      "low": 44.9,
-      "volume": 40197.0
+      "low": 44.74,
+      "volume": 49154.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.57,
-      "change_24h": -1.42,
-      "change_7d": 4.5,
+      "price": 5.58,
+      "change_24h": 0.0,
+      "change_7d": 2.2,
+      "observed_at": "2026-12-07",
       "high": 5.71,
-      "low": 5.55,
-      "volume": 24907.0
+      "low": 5.54,
+      "volume": 39055.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1351.4,
-      "change_24h": -0.8,
-      "change_7d": 8.86,
+      "price": 1354.8,
+      "change_24h": 0.27,
+      "change_7d": 4.21,
+      "observed_at": "2026-12-07",
       "high": 1385.1,
-      "low": 1349.7,
-      "volume": 16709.0
+      "low": 1343.0,
+      "volume": 22485.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 952.5,
-      "change_24h": -1.85,
-      "change_7d": 14.61,
+      "price": 956.5,
+      "change_24h": 0.02,
+      "change_7d": 9.21,
+      "observed_at": "2026-12-07",
       "high": 986.0,
       "low": 946.0,
-      "volume": 5095.0
+      "volume": 6260.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 59145.0,
-      "change_24h": -1.79,
-      "change_7d": 3.14,
+      "price": 59015.0,
+      "change_24h": -1.89,
+      "change_7d": -1.63,
+      "observed_at": "2026-12-07",
       "high": 60775.0,
-      "low": 58975.0,
-      "volume": 17871.0
+      "low": 58935.0,
+      "volume": 21948.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
-      "price": 54.33,
-      "change_24h": -0.71,
-      "change_7d": -0.68,
+      "price": 54.4,
+      "change_24h": -2.4,
+      "change_7d": -3.13,
+      "observed_at": "2026-12-07",
       "high": 54.94,
-      "low": 54.33,
-      "volume": 76318.0
+      "low": 54.27,
+      "volume": 198523.0
     },
     "MINERIO_FERRO": {
       "ticker": "TIO=F",
       "price": 92.2,
-      "change_24h": 0.0,
-      "change_7d": 1.72,
+      "change_24h": -0.41,
+      "change_7d": 1.67,
+      "observed_at": "2026-12-04",
       "high": 92.2,
       "low": 92.2,
       "volume": 0.0
     },
     "ALUMINIO": {
       "ticker": "ALI=F",
-      "price": 2797.0,
-      "change_24h": -2.86,
-      "change_7d": -0.91,
+      "price": 2779.0,
+      "change_24h": -5.13,
+      "change_7d": -1.69,
+      "observed_at": "2026-12-07",
       "high": 2890.75,
-      "low": 2786.75,
-      "volume": 253.0
+      "low": 2770.5,
+      "volume": 374.0
     },
     "ZINCO": {
       "ticker": "ZNC=F",
       "price": 4193.5,
       "change_24h": 0.0,
       "change_7d": 0.0,
+      "observed_at": "2026-12-04",
       "high": 4193.5,
       "low": 4193.5,
       "volume": 0.0
     },
     "URANIO_PROXY": {
       "ticker": "URA",
-      "price": 29.3,
-      "change_24h": -2.24,
-      "change_7d": 3.28,
+      "price": 29.58,
+      "change_24h": -1.83,
+      "change_7d": -0.87,
+      "observed_at": "2026-12-07",
       "high": 29.99,
-      "low": 29.27,
-      "volume": 1037817.0
+      "low": 29.23,
+      "volume": 3058998.0
     },
     "TERRAS_RARAS_PROXY": {
       "ticker": "REMX",
-      "price": 45.16,
-      "change_24h": -1.22,
-      "change_7d": 0.42,
+      "price": 45.42,
+      "change_24h": -2.91,
+      "change_7d": -1.07,
+      "observed_at": "2026-12-07",
       "high": 45.78,
-      "low": 45.12,
-      "volume": 309972.0
+      "low": 45.03,
+      "volume": 748636.0
     }
   },
   "collection_errors": {
