@@ -24,10 +24,10 @@ def calculate_score(change_24h, change_7d):
 
 def classify_score(score):
     if score >= 70:
-        return "🟢 Forte", "Acumular"
+        return "🟢 Forte"
     if score >= 50:
-        return "🟡 Neutro", "Manter"
-    return "🔴 Fraco", "Reduzir"
+        return "🟡 Neutro"
+    return "🔴 Fraco"
 
 
 def macro_bias(score):
@@ -36,7 +36,7 @@ def macro_bias(score):
 
 def build_report(name, data, snapshot):
     score = calculate_score(data.get("change_24h"), data.get("change_7d"))
-    classification, strategy = classify_score(score)
+    classification = classify_score(score)
     bias = macro_bias(score)
     labels = {"ETF_LITIO": "ETF relacionado ao setor de lítio", "MINERIO_FERRO": "MINÉRIO DE FERRO", "ALUMINIO": "ALUMÍNIO", "ZINCO": "ZINCO", "ESTANHO": "ESTANHO", "CHUMBO": "CHUMBO", "URANIO_PROXY": "ETF proxy de urânio (URA)", "TERRAS_RARAS_PROXY": "ETF proxy de terras raras (REMX)"}
     label = labels.get(name, name)
@@ -60,7 +60,7 @@ def build_report(name, data, snapshot):
         "━━━━━━━━━━━━━━", "📊 <b>Interpretação Executiva</b>", "",
         f"• Score de Momentum: <code>{score}/100</code>",
         f"• Viés Geral: {bias}",
-        f"• Estratégia indicativa: <b>{strategy}</b>", "",
+        "• Leitura limitada ao momentum de preço; não é recomendação de compra ou venda.", "",
         "━━━━━━━━━━━━━━",
         "⚠️ <i>Relatório automatizado; não constitui recomendação financeira.</i>",
     ]
