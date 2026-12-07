@@ -1,46 +1,46 @@
 {
   "date": "07/12/2026",
-  "time": "22:46 UTC",
+  "time": "23:10 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3805.7,
-      "change_24h": 0.59,
-      "change_7d": 3.82,
+      "price": 3802.3,
+      "change_24h": 0.5,
+      "change_7d": 3.72,
       "observed_at": "2026-12-07",
-      "high": 3847.8,
-      "low": 3771.7,
-      "volume": 126240.0
+      "high": 3806.9,
+      "low": 3802.0,
+      "volume": 107.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 45.45,
-      "change_24h": -0.5,
-      "change_7d": 5.89,
+      "price": 45.41,
+      "change_24h": -0.59,
+      "change_7d": 5.8,
       "observed_at": "2026-12-07",
-      "high": 47.42,
-      "low": 44.74,
-      "volume": 49154.0
+      "high": 45.53,
+      "low": 45.22,
+      "volume": 32.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.58,
-      "change_24h": 0.0,
-      "change_7d": 2.2,
+      "price": 5.56,
+      "change_24h": -0.36,
+      "change_7d": 1.83,
       "observed_at": "2026-12-07",
-      "high": 5.71,
-      "low": 5.54,
-      "volume": 39055.0
+      "high": 5.57,
+      "low": 5.56,
+      "volume": 39.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1354.8,
-      "change_24h": 0.27,
-      "change_7d": 4.21,
+      "price": 1354.5,
+      "change_24h": 0.25,
+      "change_7d": 4.18,
       "observed_at": "2026-12-07",
-      "high": 1385.1,
-      "low": 1343.0,
-      "volume": 22485.0
+      "high": 1354.7,
+      "low": 1350.0,
+      "volume": 6.0
     },
     "PALADIO": {
       "ticker": "PA=F",
@@ -54,13 +54,13 @@
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 59015.0,
-      "change_24h": -1.89,
-      "change_7d": -1.63,
+      "price": 59090.0,
+      "change_24h": -1.76,
+      "change_7d": -1.5,
       "observed_at": "2026-12-07",
-      "high": 60775.0,
-      "low": 58935.0,
-      "volume": 21948.0
+      "high": 59090.0,
+      "low": 58960.0,
+      "volume": 2.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
