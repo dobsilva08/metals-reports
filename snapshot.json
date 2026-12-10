@@ -1,66 +1,66 @@
 {
-  "date": "09/12/2026",
-  "time": "21:33 UTC",
+  "date": "10/12/2026",
+  "time": "00:00 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3859.9,
-      "change_24h": 1.65,
-      "change_7d": 4.9,
+      "price": 3856.9,
+      "change_24h": 1.57,
+      "change_7d": 4.82,
       "observed_at": "2026-12-09",
-      "high": 3881.2,
-      "low": 3740.0,
-      "volume": 198532.0
+      "high": 3866.9,
+      "low": 3840.1,
+      "volume": 4196.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 47.1,
-      "change_24h": 4.85,
-      "change_7d": 6.46,
+      "price": 47.06,
+      "change_24h": 4.76,
+      "change_7d": 6.37,
       "observed_at": "2026-12-09",
-      "high": 47.44,
-      "low": 44.39,
-      "volume": 65155.0
+      "high": 47.26,
+      "low": 46.74,
+      "volume": 1232.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.69,
-      "change_24h": 3.45,
-      "change_7d": 1.79,
+      "price": 5.68,
+      "change_24h": 3.27,
+      "change_7d": 1.61,
       "observed_at": "2026-12-09",
-      "high": 5.7,
-      "low": 5.54,
-      "volume": 41398.0
+      "high": 5.69,
+      "low": 5.66,
+      "volume": 615.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1377.7,
-      "change_24h": 3.63,
-      "change_7d": 4.17,
+      "price": 1372.1,
+      "change_24h": 3.21,
+      "change_7d": 3.75,
       "observed_at": "2026-12-09",
-      "high": 1387.2,
-      "low": 1318.8,
-      "volume": 22184.0
+      "high": 1376.0,
+      "low": 1363.4,
+      "volume": 512.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 946.5,
-      "change_24h": 2.45,
-      "change_7d": -1.63,
+      "price": 946.0,
+      "change_24h": 2.39,
+      "change_7d": -1.68,
       "observed_at": "2026-12-09",
-      "high": 952.0,
-      "low": 913.5,
-      "volume": 6019.0
+      "high": 948.0,
+      "low": 940.0,
+      "volume": 109.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 60280.0,
-      "change_24h": 1.11,
-      "change_7d": -1.42,
+      "price": 60440.0,
+      "change_24h": 1.38,
+      "change_7d": -1.16,
       "observed_at": "2026-12-09",
-      "high": 60500.0,
-      "low": 59100.0,
-      "volume": 16323.0
+      "high": 60575.0,
+      "low": 60260.0,
+      "volume": 247.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
@@ -70,7 +70,7 @@
       "observed_at": "2026-12-09",
       "high": 55.44,
       "low": 54.42,
-      "volume": 108815.0
+      "volume": 108818.0
     },
     "MINERIO_FERRO": {
       "ticker": "TIO=F",
@@ -110,7 +110,7 @@
       "observed_at": "2026-12-09",
       "high": 30.37,
       "low": 29.26,
-      "volume": 3809095.0
+      "volume": 3809563.0
     },
     "TERRAS_RARAS_PROXY": {
       "ticker": "REMX",
@@ -120,7 +120,7 @@
       "observed_at": "2026-12-09",
       "high": 46.07,
       "low": 44.61,
-      "volume": 529000.0
+      "volume": 540389.0
     }
   },
   "collection_errors": {
