@@ -14,6 +14,36 @@ def _csv_env(name):
     return [item.strip() for item in os.getenv(name, "").split(",") if item.strip()]
 
 
+def send_reports(asset_names, reports, send_fn):
+    """Send one report per asset and count delivery only with Telegram message_id evidence."""
+    if len(asset_names) != len(reports):
+        raise ValueError(
+            f"Relatórios desalinhados: {len(asset_names)} ativos para {len(reports)} relatórios"
+        )
+
+    delivered = set()
+    message_ids = {}
+    send_errors = []
+
+    for asset_name, report in zip(asset_names, reports):
+        try:
+            result = send_fn(report)
+            if not isinstance(result, dict) or not result.get("ok"):
+                raise RuntimeError("Telegram retornou resposta sem ok=true")
+            message_id = (result.get("result") or {}).get("message_id")
+            if message_id is None:
+                raise RuntimeError("Telegram não retornou message_id; entrega não comprovada")
+            delivered.add(asset_name)
+            message_ids[asset_name] = message_id
+            print(f"[OK] Enviado: {asset_name}; message_id={message_id}")
+        except Exception as exc:
+            detail = f"{asset_name}: {exc}"
+            send_errors.append(detail)
+            print(f"[ERRO ENVIO] {detail}", file=sys.stderr)
+
+    return delivered, message_ids, send_errors
+
+
 def write_delivery_result(delivered, collection_errors, send_errors, message_ids=None):
     expected = list(METALS.keys())
     delivered = sorted(set(delivered).intersection(expected))
@@ -71,25 +101,9 @@ def main():
         raise RuntimeError("Nenhum relatório foi gerado a partir do snapshot.")
 
     asset_names = list(metals.keys())
-    delivered = set(already_delivered)
-    send_errors = []
-    message_ids = {}
     print(f"[OK] {len(reports)} relatórios gerados")
-
-    for asset_name, report in zip(asset_names, reports):
-        try:
-            result = send(report)
-            if not result.get("ok"):
-                raise RuntimeError("Telegram retornou ok=false")
-            message_id = (result.get("result") or {}).get("message_id")
-            delivered.add(asset_name)
-            if message_id is not None:
-                message_ids[asset_name] = message_id
-            print(f"[OK] Enviado: {asset_name}; message_id={message_id}")
-        except Exception as exc:
-            detail = f"{asset_name}: {exc}"
-            send_errors.append(detail)
-            print(f"[ERRO ENVIO] {detail}", file=sys.stderr)
+    newly_delivered, message_ids, send_errors = send_reports(asset_names, reports, send)
+    delivered = set(already_delivered).union(newly_delivered)
 
     receipt = write_delivery_result(
         delivered,
