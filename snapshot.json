@@ -1,66 +1,66 @@
 {
   "date": "14/12/2026",
-  "time": "01:25 UTC",
+  "time": "01:40 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3753.3,
-      "change_24h": 0.26,
-      "change_7d": -0.79,
+      "price": 3748.0,
+      "change_24h": 0.11,
+      "change_7d": -0.93,
       "observed_at": "2026-12-13",
       "high": 3770.5,
-      "low": 3750.0,
-      "volume": 8404.0
+      "low": 3746.3,
+      "volume": 9530.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 43.88,
-      "change_24h": 1.36,
-      "change_7d": -3.94,
+      "price": 43.86,
+      "change_24h": 1.32,
+      "change_7d": -3.98,
       "observed_at": "2026-12-13",
       "high": 44.33,
-      "low": 43.83,
-      "volume": 2262.0
+      "low": 43.75,
+      "volume": 2891.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.47,
-      "change_24h": 1.48,
-      "change_7d": -1.97,
+      "price": 5.48,
+      "change_24h": 1.67,
+      "change_7d": -1.79,
       "observed_at": "2026-12-13",
       "high": 5.51,
-      "low": 5.47,
-      "volume": 1838.0
+      "low": 5.46,
+      "volume": 2536.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1290.4,
-      "change_24h": 0.17,
-      "change_7d": -4.49,
+      "price": 1290.1,
+      "change_24h": 0.15,
+      "change_7d": -4.51,
       "observed_at": "2026-12-13",
       "high": 1297.4,
-      "low": 1287.6,
-      "volume": 846.0
+      "low": 1287.5,
+      "volume": 1049.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 908.0,
-      "change_24h": 1.02,
-      "change_7d": -5.05,
+      "price": 907.5,
+      "change_24h": 0.97,
+      "change_7d": -5.1,
       "observed_at": "2026-12-13",
       "high": 916.0,
       "low": 904.0,
-      "volume": 260.0
+      "volume": 297.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 59120.0,
-      "change_24h": 4.06,
-      "change_7d": -1.71,
+      "price": 59095.0,
+      "change_24h": 4.01,
+      "change_7d": -1.75,
       "observed_at": "2026-12-13",
       "high": 59205.0,
       "low": 58380.0,
-      "volume": 3401.0
+      "volume": 3465.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
@@ -84,13 +84,13 @@
     },
     "ALUMINIO": {
       "ticker": "ALI=F",
-      "price": 2803.0,
-      "change_24h": -3.38,
-      "change_7d": -4.31,
+      "price": 2787.25,
+      "change_24h": -3.92,
+      "change_7d": -4.85,
       "observed_at": "2026-12-13",
       "high": 2806.0,
-      "low": 2803.0,
-      "volume": 3.0
+      "low": 2787.25,
+      "volume": 4.0
     },
     "ZINCO": {
       "ticker": "ZNC=F",
