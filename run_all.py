@@ -1,6 +1,9 @@
 # Pipeline principal de metais - validação preventiva, coleta e envio.
 import os
 import sys
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from collector_unified import collect_all
 from report_unified import generate_all_reports
@@ -32,13 +35,28 @@ def main():
     print(f"[OK] {len(reports)} relatórios gerados")
 
     failures = []
-    for report in reports:
+    os.makedirs("delivery", exist_ok=True)
+    receipt_path = "delivery/telegram-delivery.jsonl"
+    for index, report in enumerate(reports, start=1):
         first_line = report.split("\n")[0]
         try:
             result = send(report)
-            if not result.get("ok"):
-                raise RuntimeError(f"Telegram retornou ok=false: {result}")
-            print(f"[OK] Enviado: {first_line}")
+            if not result.get("ok") or not isinstance(result.get("message_id"), int):
+                raise RuntimeError(f"Telegram não confirmou message_id: {result}")
+            evidence = {
+                "report": "metals",
+                "report_key": f"report_{index}",
+                "title": first_line,
+                "method": "sendMessage",
+                "message_id": result["message_id"],
+                "date_brt": datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
+                "timestamp_utc": datetime.now(ZoneInfo("UTC")).isoformat(),
+                "run_id": os.getenv("GITHUB_RUN_ID"),
+                "repository": os.getenv("GITHUB_REPOSITORY"),
+            }
+            with open(receipt_path, "a", encoding="utf-8") as receipt_file:
+                receipt_file.write(json.dumps(evidence, ensure_ascii=False) + "\n")
+            print(f"[OK] Enviado e comprovado: {first_line} (message_id={result['message_id']})")
         except Exception as exc:
             failures.append(f"{first_line}: {exc}")
             print(f"[ERRO ENVIO] {first_line}: {exc}", file=sys.stderr)
