@@ -86,14 +86,44 @@ jobs:
           TELEGRAM_CHAT_ID_METALS: ${{ secrets.TELEGRAM_CHAT_ID_METALS }}
         run: python -u run_all.py
 
-      - name: Create delivery receipt
+      - name: Create delivery receipt from Telegram API evidence
         if: success() && !inputs.diagnostic_only
         run: |
-          mkdir -p delivery
           python - <<'PY'
-          import json, os, datetime
-          now=datetime.datetime.now(datetime.timezone.utc)
-          json.dump({"report":"metals","status":"DELIVERED","timestamp_utc":now.isoformat(),"date_brt":now.astimezone(datetime.timezone(datetime.timedelta(hours=-3))).date().isoformat(),"run_id":os.getenv("GITHUB_RUN_ID"),"repository":os.getenv("GITHUB_REPOSITORY")},open("delivery/receipt.json","w"),indent=2)
+          import json, os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          path = "delivery/telegram-delivery.jsonl"
+          records = []
+          if os.path.isfile(path):
+              with open(path, encoding="utf-8") as f:
+                  for line in f:
+                      try:
+                          item = json.loads(line)
+                          if (item.get("date_brt") == datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+                              and item.get("run_id") == os.getenv("GITHUB_RUN_ID")
+                              and item.get("repository") == os.getenv("GITHUB_REPOSITORY")
+                              and isinstance(item.get("message_id"), int)):
+                              records.append(item)
+                      except Exception:
+                          pass
+          if not records:
+              raise SystemExit("No Telegram API message_id evidence found; delivery cannot be confirmed.")
+          receipt = {
+              "report": "metals",
+              "status": "DELIVERED",
+              "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+              "date_brt": datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
+              "run_id": os.getenv("GITHUB_RUN_ID"),
+              "repository": os.getenv("GITHUB_REPOSITORY"),
+              "expected_components": len(records),
+              "delivered_components": len(records),
+              "message_ids": [x["message_id"] for x in records],
+              "delivery_evidence": records,
+          }
+          with open("delivery/receipt.json", "w", encoding="utf-8") as f:
+              json.dump(receipt, f, ensure_ascii=False, indent=2)
+          print("Validated Telegram message IDs:", len(records))
           PY
       - name: Upload delivery receipt
         if: success() && !inputs.diagnostic_only
