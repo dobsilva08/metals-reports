@@ -1,66 +1,66 @@
 {
   "date": "15/12/2026",
-  "time": "06:31 UTC",
+  "time": "06:59 UTC",
   "metals": {
     "OURO": {
       "ticker": "GC=F",
-      "price": 3715.7,
-      "change_24h": 0.71,
-      "change_7d": -2.14,
+      "price": 3718.2,
+      "change_24h": 0.78,
+      "change_7d": -2.08,
       "observed_at": "2026-12-15",
       "high": 3729.8,
       "low": 3673.3,
-      "volume": 22048.0
+      "volume": 22828.0
     },
     "PRATA": {
       "ticker": "SI=F",
-      "price": 42.59,
-      "change_24h": 2.06,
-      "change_7d": -5.19,
+      "price": 42.65,
+      "change_24h": 2.2,
+      "change_7d": -5.05,
       "observed_at": "2026-12-15",
-      "high": 42.88,
+      "high": 42.87,
       "low": 41.9,
-      "volume": 7002.0
+      "volume": 7334.0
     },
     "COBRE": {
       "ticker": "HG=F",
-      "price": 5.31,
-      "change_24h": 1.34,
-      "change_7d": -3.45,
+      "price": 5.3,
+      "change_24h": 1.15,
+      "change_7d": -3.64,
       "observed_at": "2026-12-15",
       "high": 5.34,
       "low": 5.26,
-      "volume": 7801.0
+      "volume": 7995.0
     },
     "PLATINA": {
       "ticker": "PL=F",
-      "price": 1285.3,
-      "change_24h": 1.63,
-      "change_7d": -3.32,
+      "price": 1285.5,
+      "change_24h": 1.64,
+      "change_7d": -3.3,
       "observed_at": "2026-12-15",
       "high": 1290.6,
       "low": 1259.3,
-      "volume": 4199.0
+      "volume": 4484.0
     },
     "PALADIO": {
       "ticker": "PA=F",
-      "price": 895.5,
-      "change_24h": 2.9,
-      "change_7d": -3.07,
+      "price": 896.5,
+      "change_24h": 3.01,
+      "change_7d": -2.97,
       "observed_at": "2026-12-15",
       "high": 899.5,
       "low": 875.5,
-      "volume": 615.0
+      "volume": 640.0
     },
     "NIQUEL": {
       "ticker": "NIY=F",
-      "price": 58360.0,
-      "change_24h": 1.34,
-      "change_7d": -2.11,
+      "price": 58315.0,
+      "change_24h": 1.26,
+      "change_7d": -2.19,
       "observed_at": "2026-12-15",
       "high": 58630.0,
       "low": 58110.0,
-      "volume": 4087.0
+      "volume": 4830.0
     },
     "ETF_LITIO": {
       "ticker": "LIT",
